@@ -1,0 +1,69 @@
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local spawnPosition = nil
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "SpawnTeleport"
+gui.ResetOnSpawn = false
+gui.Parent = game:GetService("CoreGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 210, 0, 175)
+frame.Position = UDim2.new(0.5, -105, 0.5, -87)
+frame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 10)
+corner.Parent = frame
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 35)
+title.BackgroundTransparency = 1
+title.Text = "SPAWN TELEPORT"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.TextSize = 16
+title.Font = Enum.Font.GothamBold
+title.Parent = frame
+
+local function createButton(text, y, color, callback)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(1, -20, 0, 35)
+    button.Position = UDim2.new(0, 10, 0, y)
+    button.BackgroundColor3 = color
+    button.Text = text
+    button.TextColor3 = Color3.new(1, 1, 1)
+    button.TextSize = 14
+    button.Font = Enum.Font.GothamBold
+    button.Parent = frame
+
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, 7)
+    c.Parent = button
+
+    button.MouseButton1Click:Connect(callback)
+end
+
+createButton("Set Spawn", 42, Color3.fromRGB(30, 150, 80), function()
+    local character = player.Character
+    local root = character and character:FindFirstChild("HumanoidRootPart")
+    if root then
+        spawnPosition = root.CFrame
+    end
+end)
+
+createButton("Teleport", 83, Color3.fromRGB(40, 100, 200), function()
+    local character = player.Character
+    local root = character and character:FindFirstChild("HumanoidRootPart")
+    if root and spawnPosition then
+        root.CFrame = spawnPosition + Vector3.new(0, 3, 0)
+    end
+end)
+
+createButton("Clear Spawn", 124, Color3.fromRGB(180, 55, 55), function()
+    spawnPosition = nil
+end)
